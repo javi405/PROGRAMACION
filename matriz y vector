@@ -1,0 +1,520 @@
+int N = 3;
+float[][] A;
+float[][] B;
+float[][] C;
+float[] v1;
+float[] v2;
+int pantalla = 0;
+String mensajeResultado = "";
+String resultadoDetalle = "";
+int botonSeleccionado = -1;
+String[] opcionesMenu = {
+  "1. Llenar ALEATORIO", 
+  "2. Llenar por CONTEO", 
+  "3. PRODUCTO MATRIZ C = A * B",
+  "4. Vector FILA x Matriz", 
+  "5. Matriz x Vector COLUMNA", 
+  "6. PRODUCTO PUNTO",
+  "7. TRANSPUESTA", 
+  "8. INVERSA", 
+  "9. RESULTADOS",
+  "0. SALIR"
+};
+int[] botonX = new int[10];
+int[] botonY = new int[10];
+int botonAncho = 300;
+int botonAlto = 30;
+void setup() {
+  size(1000, 800);
+  background(240);
+  A = new float[N][N];
+  B = new float[N][N];
+  C = new float[N][N];
+  v1 = new float[N];
+  v2 = new float[N];
+  for (int i = 0; i < N; i++) {
+    for (int j = 0; j < N; j++) {
+      A[i][j] = 0;
+      B[i][j] = 0;
+      C[i][j] = 0;
+    }
+    v1[i] = 0;
+    v2[i] = 0;
+  }
+  for (int i = 0; i < 10; i++) {
+    botonX[i] = 50;
+    botonY[i] = 80 + i * (botonAlto + 10);
+  }
+  textSize(20);
+  fill(0);
+  text("SISTEMA DE MATRICES Y VECTORES", 50, 40);
+}
+void draw() {
+  background(240);
+  textSize(20);
+  fill(0);
+  text("SISTEMA DE MATRICES Y VECTORES", 50, 40);
+  textSize(16);
+  text("Tamaño: " + N + "x" + N, 50, 60);
+  if (pantalla == 0) {
+    dibujarMenuPrincipal();
+  } else if (pantalla == 1) {
+    dibujarResultados();
+  } else if (pantalla == 2) {
+    dibujarSubmenuVectorFila();
+  } else if (pantalla == 3) {
+    dibujarSubmenuMatrizColumna();
+  } else if (pantalla == 4) {
+    dibujarSubmenuTranspuesta();
+  } else if (pantalla == 5) {
+    dibujarSubmenuInversa();
+  }
+}
+void dibujarMenuPrincipal() {
+  for (int i = 0; i < 10; i++) {
+    if (i == botonSeleccionado) {
+      fill(200, 255, 200);
+    } else {
+      fill(240);
+    }
+    stroke(0);
+    rect(botonX[i], botonY[i], botonAncho, botonAlto);
+    fill(0);
+    text(opcionesMenu[i], botonX[i] + 10, botonY[i] + 20);
+  }
+  fill(100);
+  text("Haga clic en una opción con el mouse", 50, 500);
+}
+void dibujarResultados() {
+  fill(0);
+  textSize(18);
+  text("RESULTADOS", 50, 100);
+  textSize(14);
+  fill(50);
+  text(mensajeResultado, 50, 130);
+  fill(0);
+  text(resultadoDetalle, 50, 160);
+  dibujarBotonVolver();
+}
+void dibujarSubmenuVectorFila() {
+  fill(0);
+  textSize(18);
+  text("VECTOR FILA POR MATRIZ (v * M)", 50, 100);
+  textSize(14);
+  text("Convención: v (1x" + N + ") * M (" + N + "x" + N + ") = r (1x" + N + ")", 50, 130);
+  String[] opciones = {"1. v1 * A", "2. v2 * A", "3. v1 * B", "4. v2 * B"};
+  for (int i = 0; i < 4; i++) {
+    int y = 170 + i * 40;
+    if (i == botonSeleccionado) {
+      fill(200, 255, 200);
+    } else {
+      fill(240);
+    }
+    stroke(0);
+    rect(50, y, 200, 30);
+    fill(0);
+    text(opciones[i], 60, y + 20);
+  }
+  dibujarBotonVolver();
+}
+void dibujarSubmenuMatrizColumna() {
+  fill(0);
+  textSize(18);
+  text("MATRIZ POR VECTOR COLUMNA (M * v)", 50, 100);
+  textSize(14);
+  text("Convención: M (" + N + "x" + N + ") * v (" + N + "x1) = r (" + N + "x1)", 50, 130);
+  String[] opciones = {"1. A * v1", "2. A * v2", "3. B * v1", "4. B * v2"};
+  for (int i = 0; i < 4; i++) {
+    int y = 170 + i * 40;
+    if (i == botonSeleccionado) {
+      fill(200, 255, 200);
+    } else {
+      fill(240);
+    }
+    stroke(0);
+    rect(50, y, 200, 30);
+    fill(0);
+    text(opciones[i], 60, y + 20);
+  }
+  dibujarBotonVolver();
+}
+void dibujarSubmenuTranspuesta() {
+  fill(0);
+  textSize(18);
+  text("TRANSPUESTA", 50, 100);
+  String[] opciones = {"1. Transpuesta de A", "2. Transpuesta de B"};
+  for (int i = 0; i < 2; i++) {
+    int y = 150 + i * 40;
+    if (i == botonSeleccionado) {
+      fill(200, 255, 200);
+    } else {
+      fill(240);
+    }
+    stroke(0);
+    rect(50, y, 200, 30);
+    fill(0);
+    text(opciones[i], 60, y + 20);
+  }
+  dibujarBotonVolver();
+}
+void dibujarSubmenuInversa() {
+  fill(0);
+  textSize(18);
+  text("INVERSA", 50, 100);
+  String[] opciones = {"1. Inversa de A", "2. Inversa de B"};
+  for (int i = 0; i < 2; i++) {
+    int y = 150 + i * 40;
+    if (i == botonSeleccionado) {
+      fill(200, 255, 200);
+    } else {
+      fill(240);
+    }
+    stroke(0);
+    rect(50, y, 200, 30);
+    fill(0);
+    text(opciones[i], 60, y + 20);
+  }
+  dibujarBotonVolver();
+}
+void dibujarBotonVolver() {
+  fill(240);
+  stroke(0);
+  rect(50, 500, 150, 40);
+  fill(0);
+  text("VOLVER AL MENÚ", 60, 525);
+}
+void mousePressed() {
+  if (pantalla == 0) {
+    for (int i = 0; i < 10; i++) {
+      if (mouseX >= botonX[i] && mouseX <= botonX[i] + botonAncho &&
+          mouseY >= botonY[i] && mouseY <= botonY[i] + botonAlto) {
+        botonSeleccionado = i;
+        procesarOpcionMenu(i);
+        break;
+      }
+    }
+  } else if (pantalla == 1) {
+    if (mouseX >= 50 && mouseX <= 200 && mouseY >= 500 && mouseY <= 540) {
+      pantalla = 0;
+      botonSeleccionado = -1;
+    }
+  } else if (pantalla == 2) {
+    for (int i = 0; i < 4; i++) {
+      int y = 170 + i * 40;
+      if (mouseX >= 50 && mouseX <= 250 && mouseY >= y && mouseY <= y + 30) {
+        botonSeleccionado = i;
+        ejecutarVectorFilaPorMatriz(i + 1);
+        break;
+      }
+    }
+    if (mouseX >= 50 && mouseX <= 200 && mouseY >= 500 && mouseY <= 540) {
+      pantalla = 0;
+      botonSeleccionado = -1;
+    }
+  } else if (pantalla == 3) {
+    for (int i = 0; i < 4; i++) {
+      int y = 170 + i * 40;
+      if (mouseX >= 50 && mouseX <= 250 && mouseY >= y && mouseY <= y + 30) {
+        botonSeleccionado = i;
+        ejecutarMatrizPorVectorColumna(i + 1);
+        break;
+      }
+    }
+    if (mouseX >= 50 && mouseX <= 200 && mouseY >= 500 && mouseY <= 540) {
+      pantalla = 0;
+      botonSeleccionado = -1;
+    }
+  } else if (pantalla == 4) {
+    for (int i = 0; i < 2; i++) {
+      int y = 150 + i * 40;
+      if (mouseX >= 50 && mouseX <= 250 && mouseY >= y && mouseY <= y + 30) {
+        botonSeleccionado = i;
+        ejecutarTranspuesta(i + 1);
+        break;
+      }
+    }
+    if (mouseX >= 50 && mouseX <= 200 && mouseY >= 500 && mouseY <= 540) {
+      pantalla = 0;
+      botonSeleccionado = -1;
+    }
+  } else if (pantalla == 5) {
+    for (int i = 0; i < 2; i++) {
+      int y = 150 + i * 40;
+      if (mouseX >= 50 && mouseX <= 250 && mouseY >= y && mouseY <= y + 30) {
+        botonSeleccionado = i;
+        ejecutarInversa(i + 1);
+        break;
+      }
+    }
+    if (mouseX >= 50 && mouseX <= 200 && mouseY >= 500 && mouseY <= 540) {
+      pantalla = 0;
+      botonSeleccionado = -1;
+    }
+  }
+}
+void procesarOpcionMenu(int opcion) {
+  if (opcion == 0) {
+    llenarAleatorio();
+    mensajeResultado = "Matrices y vectores llenados con valores aleatorios";
+    resultadoDetalle = matrizVectorToString();
+    pantalla = 1;
+  } 
+  else if (opcion == 1) {
+    llenarConteo();
+    mensajeResultado = "Matrices y vectores llenados por conteo";
+    resultadoDetalle = matrizVectorToString();
+    pantalla = 1;
+  } 
+  else if (opcion == 2) {
+    calcularProductoMatricial();
+    mensajeResultado = "C = A * B calculado";
+    resultadoDetalle = matrizToString(C, "C");
+    pantalla = 1;
+  } 
+  else if (opcion == 3) {
+    pantalla = 2;
+    botonSeleccionado = -1;
+  } 
+  else if (opcion == 4) {
+    pantalla = 3;
+    botonSeleccionado = -1;
+  } 
+  else if (opcion == 5) {
+    float resultado = calcularProductoPunto();
+    mensajeResultado = "Producto punto v1 · v2";
+    resultadoDetalle = "v1 · v2 = " + formatearNumero(resultado);
+    pantalla = 1;
+  } 
+  else if (opcion == 6) {
+    pantalla = 4;
+    botonSeleccionado = -1;
+  } 
+  else if (opcion == 7) {
+    pantalla = 5;
+    botonSeleccionado = -1;
+  } 
+  else if (opcion == 8) {
+    mensajeResultado = "ESTADO ACTUAL";
+    resultadoDetalle = matrizVectorToString();
+    pantalla = 1;
+  } 
+  else if (opcion == 9) {
+    exit();
+  }
+}
+void llenarAleatorio() {
+  for (int i = 0; i < N; i++) {
+    for (int j = 0; j < N; j++) {
+      A[i][j] = random(-10, 10);
+      B[i][j] = random(-10, 10);
+    }
+    v1[i] = random(-10, 10);
+    v2[i] = random(-10, 10);
+  }
+}
+void llenarConteo() {
+  int contador = 1;
+  for (int i = 0; i < N; i++) {
+    for (int j = 0; j < N; j++) {
+      A[i][j] = contador;
+      contador++;
+    }
+  }
+  for (int i = 0; i < N; i++) {
+    for (int j = 0; j < N; j++) {
+      B[i][j] = contador;
+      contador++;
+    }
+  }
+  for (int i = 0; i < N; i++) {
+    v1[i] = contador;
+    contador++;
+    v2[i] = contador;
+    contador++;
+  }
+}
+void calcularProductoMatricial() {
+  for (int i = 0; i < N; i++) {
+    for (int j = 0; j < N; j++) {
+      C[i][j] = 0;
+      for (int k = 0; k < N; k++) {
+        C[i][j] += A[i][k] * B[k][j];
+      }
+    }
+  }
+}
+void ejecutarVectorFilaPorMatriz(int subOpcion) {
+  float[][] matriz;
+  float[] vector;
+  String nombreMatriz, nombreVector;
+  if (subOpcion == 1) { matriz = A; nombreMatriz = "A"; vector = v1; nombreVector = "v1"; }
+  else if (subOpcion == 2) { matriz = A; nombreMatriz = "A"; vector = v2; nombreVector = "v2"; }
+  else if (subOpcion == 3) { matriz = B; nombreMatriz = "B"; vector = v1; nombreVector = "v1"; }
+  else { matriz = B; nombreMatriz = "B"; vector = v2; nombreVector = "v2"; }
+  float[] resultado = new float[N];
+  for (int j = 0; j < N; j++) {
+    resultado[j] = 0;
+    for (int i = 0; i < N; i++) {
+      resultado[j] += vector[i] * matriz[i][j];
+    }
+  }
+  mensajeResultado = nombreVector + " * " + nombreMatriz + " =";
+  resultadoDetalle = vectorToString(resultado, "r");
+  pantalla = 1;
+}
+void ejecutarMatrizPorVectorColumna(int subOpcion) {
+  float[][] matriz;
+  float[] vector;
+  String nombreMatriz, nombreVector;
+  if (subOpcion == 1) { matriz = A; nombreMatriz = "A"; vector = v1; nombreVector = "v1"; }
+  else if (subOpcion == 2) { matriz = A; nombreMatriz = "A"; vector = v2; nombreVector = "v2"; }
+  else if (subOpcion == 3) { matriz = B; nombreMatriz = "B"; vector = v1; nombreVector = "v1"; }
+  else { matriz = B; nombreMatriz = "B"; vector = v2; nombreVector = "v2"; }
+  float[] resultado = new float[N];
+  for (int i = 0; i < N; i++) {
+    resultado[i] = 0;
+    for (int j = 0; j < N; j++) {
+      resultado[i] += matriz[i][j] * vector[j];
+    }
+  }
+  mensajeResultado = nombreMatriz + " * " + nombreVector + " =";
+  resultadoDetalle = vectorToString(resultado, "r");
+  pantalla = 1;
+}
+float calcularProductoPunto() {
+  float suma = 0;
+  for (int i = 0; i < N; i++) {
+    suma += v1[i] * v2[i];
+  }
+  return suma;
+}
+void ejecutarTranspuesta(int subOpcion) {
+  float[][] matriz;
+  String nombreMatriz;
+  if (subOpcion == 1) {
+    matriz = A;
+    nombreMatriz = "A";
+  } else {
+    matriz = B;
+    nombreMatriz = "B";
+  }
+  float[][] transpuesta = new float[N][N];
+  for (int i = 0; i < N; i++) {
+    for (int j = 0; j < N; j++) {
+      transpuesta[j][i] = matriz[i][j];
+    }
+  }
+  mensajeResultado = "Transpuesta de " + nombreMatriz + "^T";
+  resultadoDetalle = matrizToString(transpuesta, nombreMatriz + "^T");
+  pantalla = 1;
+}
+void ejecutarInversa(int subOpcion) {
+  float[][] matriz;
+  String nombreMatriz;
+  if (subOpcion == 1) {
+    matriz = A;
+    nombreMatriz = "A";
+  } else {
+    matriz = B;
+    nombreMatriz = "B";
+  }
+  float[][] inversa = new float[N][N];
+  boolean invertible = calcularInversa(matriz, inversa);
+  if (invertible) {
+    mensajeResultado = "Inversa de " + nombreMatriz + "⁻¹";
+    resultadoDetalle = matrizToString(inversa, nombreMatriz + "⁻¹");
+  } else {
+    mensajeResultado = "La matriz " + nombreMatriz + " NO es invertible";
+    resultadoDetalle = "Determinante cero o matriz singular";
+  }
+  pantalla = 1;
+}
+boolean calcularInversa(float[][] matriz, float[][] inversa) {
+  int n = matriz.length;
+  float[][] copia = new float[n][n];
+  for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+      copia[i][j] = matriz[i][j];
+    }
+  }
+  float[][] aumentada = new float[n][2 * n];
+  for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+      aumentada[i][j] = copia[i][j];
+    }
+    for (int j = n; j < 2 * n; j++) {
+      aumentada[i][j] = (j - n == i) ? 1 : 0;
+    }
+  }
+  for (int i = 0; i < n; i++) {
+    int filaPivote = i;
+    float maxPivote = Math.abs(aumentada[i][i]);
+    for (int k = i + 1; k < n; k++) {
+      if (Math.abs(aumentada[k][i]) > maxPivote) {
+        maxPivote = Math.abs(aumentada[k][i]);
+        filaPivote = k;
+      }
+    }
+    if (maxPivote < 0.000001) {
+      return false;
+    }
+    if (filaPivote != i) {
+      for (int j = 0; j < 2 * n; j++) {
+        float temp = aumentada[i][j];
+        aumentada[i][j] = aumentada[filaPivote][j];
+        aumentada[filaPivote][j] = temp;
+      }
+    }
+    float pivote = aumentada[i][i];
+    for (int j = 0; j < 2 * n; j++) {
+      aumentada[i][j] /= pivote;
+    }
+    for (int k = 0; k < n; k++) {
+      if (k != i) {
+        float factor = aumentada[k][i];
+        for (int j = 0; j < 2 * n; j++) {
+          aumentada[k][j] -= factor * aumentada[i][j];
+        }
+      }
+    }
+  }
+  for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+      inversa[i][j] = aumentada[i][j + n];
+    }
+  }
+  return true;
+}
+String matrizToString(float[][] M, String nombre) {
+  String resultado = nombre + ":\n";
+  for (int i = 0; i < M.length; i++) {
+    resultado += "[";
+    for (int j = 0; j < M[i].length; j++) {
+      resultado += formatearNumero(M[i][j]);
+      if (j < M[i].length - 1) resultado += ", ";
+    }
+    resultado += "]\n";
+  }
+  return resultado;
+}
+String vectorToString(float[] v, String nombre) {
+  String resultado = nombre + ":\n[";
+  for (int i = 0; i < v.length; i++) {
+    resultado += formatearNumero(v[i]);
+    if (i < v.length - 1) resultado += ", ";
+  }
+  resultado += "]";
+  return resultado;
+}
+String matrizVectorToString() {
+  String resultado = "";
+  resultado += matrizToString(A, "A");
+  resultado += "\n" + matrizToString(B, "B");
+  resultado += "\n" + matrizToString(C, "C");
+  resultado += "\n" + vectorToString(v1, "v1");
+  resultado += "\n" + vectorToString(v2, "v2");
+  return resultado;
+}
+String formatearNumero(float num) {
+  return String.format("%.2f", num);
+}
